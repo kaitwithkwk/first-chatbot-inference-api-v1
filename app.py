@@ -1,7 +1,7 @@
 import gradio as gr
 from huggingface_hub import InferenceClient
 
-client = InferenceClient("HuggingFaceH4/zephyr-7b-beta")
+client = InferenceClient("google/gemma-2-2b-it")
 
 def respond(message, history):
     
@@ -21,6 +21,6 @@ def respond(message, history):
     
     return response['choices'][0]['message']['content'].strip()
 
-chatbot = gr.ChatInterface(respond, type="messages")
+chatbot = gr.ChatInterface(respond)
 
 chatbot.launch()
